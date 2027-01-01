@@ -23,7 +23,7 @@
 		"dayjs": "^1.11.10",
 		"eslint-config-prettier": "^9.1.0",
 		"jsonwebtoken": "^9.0.2",
-		"mongoose": "^7.8.17",
+		"mongoose": "^9.14.2",
 		"next": "^15.5.31",
 		"next-auth": "^4.24.15",
 		"react": "^19.2.7",
