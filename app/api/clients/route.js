@@ -74,7 +74,7 @@ export async function GET(request) {
 		const limit = parseInt(url.searchParams.get('limit') || '10');
 		const skip = (page - 1) * limit;
 
-		const clients = await Client.find().skip(skip).limit(limit);
+		const clients = await Client.find().sort({ _id: 1 }).skip(skip).limit(limit);
 		const totalClients = await Client.countDocuments();
 
 		return NextResponse.json({ clients, totalClients });

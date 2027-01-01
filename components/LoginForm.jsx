@@ -1,6 +1,7 @@
 'use client'
 import { useState } from "react";
 import { TextField, Button, Box, Typography, Alert, Link, CircularProgress } from "@mui/material"
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react"
 function LoginForm() {
@@ -45,13 +46,13 @@ function LoginForm() {
             sx={{
                 maxWidth: 400,
                 margin: "0 auto",
-                padding: 3,
+                padding: { xs: 0, sm: 3 },
             }}
         >
-            <Typography variant="h4" align="center">
+            <Typography variant="h5" component="h2" align="center">
                 Sign In
             </Typography>
-            <Box component='form' onSubmit={handleSubmit} autoComplete="">
+            <Box component='form' onSubmit={handleSubmit}>
 
                 <TextField
                     label="Email"
@@ -61,7 +62,7 @@ function LoginForm() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     fullWidth
                     margin="normal"
-                    autoComplete="current-email"
+                    autoComplete="username"
                     required
 
 
@@ -79,7 +80,7 @@ function LoginForm() {
 
 
                 />
-                {error && <Alert severity='error'><Typography variant="body1">{error} </Typography></Alert>}
+                {error && <Alert severity='error' sx={{ mt: 1, textAlign: 'left' }}>{error}</Alert>}
                 <Button
                     type="submit"
                     variant="contained"
@@ -94,9 +95,9 @@ function LoginForm() {
                 </Button>
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                     <Typography variant="body2">
-                        Don&rsquo;t have an account?{' '}
-                        <Link href="/register" color="secondary" underline="hover">
-                            Register here
+                        First time setup?{' '}
+                        <Link component={NextLink} href="/register">
+                            Create the admin account
                         </Link>
                     </Typography>
                 </Box>

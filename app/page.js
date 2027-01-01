@@ -18,7 +18,7 @@ export default async function Home() {
 				alignItems: 'center',
 			}}
 		>
-			<Container maxWidth="sm">
+			<Container maxWidth="sm" disableGutters>
 				<Paper elevation={3} sx={{ p: { xs: 3, sm: 5 }, textAlign: 'center' }}>
 					<Typography variant="h4" component="h1" gutterBottom sx={{ fontWeight: 700, color: 'primary.main' }}>
 						Immigration Case Management

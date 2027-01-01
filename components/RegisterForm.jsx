@@ -1,6 +1,8 @@
 'use client'
 import { useState } from "react";
-import { TextField, Button, Box, Typography, Alert, Container, Paper, CircularProgress } from "@mui/material"
+import { TextField, Button, Box, Typography, Alert, Container, Link, Paper, CircularProgress } from "@mui/material"
+import NextLink from "next/link";
+import { useNotify } from "./Notify";
 import { useRouter } from "next/navigation";
 
 function RegisterForm() {
@@ -15,6 +17,7 @@ function RegisterForm() {
     const [loading, setLoading] = useState(false);
 
     const router = useRouter();
+    const notify = useNotify();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -43,6 +46,7 @@ function RegisterForm() {
                 body: JSON.stringify({ formData }),
             });
             if (res.ok) {
+                notify("Account created. Sign in to continue.");
                 router.push("/");
             } else {
                 const data = await res.json().catch(() => ({}));
@@ -58,13 +62,13 @@ function RegisterForm() {
 
     return (
         <Box sx={{ minHeight: '80vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <Container maxWidth="sm">
+            <Container maxWidth="sm" disableGutters>
                 <Paper elevation={3} sx={{ p: { xs: 3, sm: 5 } }}>
                     <Typography variant="h4" component="h1" align="center" gutterBottom sx={{ fontWeight: 700 }}>
-                        Create an account
+                        Create the admin account
                     </Typography>
                     <Typography variant="body2" align="center" sx={{ color: 'text.secondary', mb: 2 }}>
-                        Register to access the case management dashboard.
+                        Only the first account can be created here. After that, registration is closed.
                     </Typography>
                     <Box component='form' onSubmit={handleSubmit}>
                         <TextField
@@ -113,6 +117,10 @@ function RegisterForm() {
                         >
                             {loading ? "Creating account..." : "Register"}
                         </Button>
+                        <Typography variant="body2" align="center" sx={{ mt: 2 }}>
+                            Already have an account?{' '}
+                            <Link component={NextLink} href="/">Sign in</Link>
+                        </Typography>
                     </Box>
                 </Paper>
             </Container>

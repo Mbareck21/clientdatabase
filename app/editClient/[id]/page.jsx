@@ -1,5 +1,5 @@
-import EditClientForm from "@/components/EditClientForm";
-import { Typography } from "@mui/material";
+import ClientForm from "@/components/ClientForm";
+import { Button, Typography } from "@mui/material";
 import connectMongoDB from "@/lib/mongodb";
 import Client from "@/models/client";
 import mongoose from "mongoose";
@@ -8,26 +8,37 @@ import mongoose from "mongoose";
 // fetching the now-protected /api/clients/[id] route) avoids the server-side
 // fetch dropping the session cookie. Page access is gated by middleware.
 const getClientById = async (id) => {
+  if (!mongoose.Types.ObjectId.isValid(id)) return { client: null };
   try {
-    if (!mongoose.Types.ObjectId.isValid(id)) return null;
     await connectMongoDB();
     const client = await Client.findById(id).lean();
-    if (!client) return null;
     // Serialize for the client component (ObjectId / Date -> plain values).
-    return JSON.parse(JSON.stringify(client));
+    return { client: JSON.parse(JSON.stringify(client)) };
   } catch (error) {
     console.error("Failed to load client:", error.message);
-    return null;
+    return { client: null, failed: true };
   }
 };
 
 export default async function EditClient({ params }) {
   const { id } = await params;
-  const client = await getClientById(id);
+  const { client, failed } = await getClientById(id);
 
   if (!client) {
-    return <Typography variant="h5" sx={{ p: 4 }}>Client not found.</Typography>;
+    return (
+      <>
+        <Typography variant="h5" component="h1" sx={{ mb: 1 }}>
+          {failed ? "This client could not be loaded" : "Client not found"}
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 3 }}>
+          {failed
+            ? "The database did not answer. Reload this page to try again."
+            : "The client may have been deleted."}
+        </Typography>
+        <Button href="/dashboard" variant="contained">Back to clients</Button>
+      </>
+    );
   }
 
-  return <EditClientForm id={id} client={client} />;
+  return <ClientForm id={id} client={client} />;
 }
